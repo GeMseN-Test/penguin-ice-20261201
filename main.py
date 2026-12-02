@@ -28,6 +28,13 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check, same numbers the sealed scorer uses: 1 to 199 characters,
+    # one line, not only white space. Fail loudly instead of shipping an
+    # entry the judge never sees.
+    assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars, must be 1-199"
+    assert "\n" not in LINE, "line must be a single line"
+    assert LINE.strip(), "line must not be only white space"
+    LINE.encode("utf-8")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
